@@ -44,6 +44,20 @@ let
     "5"
   ];
 
+  toolsU128Types =
+    pkgs:
+    let
+      name = "tools-add-128-bit-integer-types-for-aarch64";
+    in
+    {
+      inherit name;
+      patch = pkgs.fetchpatch {
+        name = "${name}.patch";
+        url = "https://github.com/torvalds/linux/commit/10a47fb67340bca274276faf855d7d460afd9a7a.patch";
+        hash = "sha256-w6ZnvodW2kS3bqtZVvVN5qDt1Zc7fJvnywki3MBsER0=";
+      };
+    };
+
   mkLinux = pkgs: source: rpiModel: {
     # as in https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/linux-kernels.nix
     "linux_rpi${rpiModel}_${versionKey source}" = pkgs.callPackage ../pkgs/linux-rpi/package.nix (
@@ -57,18 +71,18 @@ let
             ]
             # linux-headers >= 7.3 use __u128 in the arm64 UAPI headers, and
             # older kernel trees lack the matching typedef in tools/, which
-            # breaks tools/bpf/resolve_btfids. Same backport nixpkgs applies
-            # to its own kernels < 7.3 (NixOS/nixpkgs#581990), via upstream
-            # nvmd/nixos-raspberrypi@6fdf35c.
-            #
-            # Dormant here: this flake's nixpkgs (26.05) ships 6.18 headers
-            # and no such patch, so both guards are false. It arms itself if
-            # the nixpkgs input ever moves to a channel with 7.3+ headers,
-            # which is where every kernel below would otherwise stop
-            # building.
+            # breaks tools/bpf/resolve_btfids (nvmd/nixos-raspberrypi@6fdf35c).
+            # nixpkgs carried the fix as kernelPatches.tools_128bit_types
+            # (NixOS/nixpkgs#581990) until stable backported it (6.18.67,
+            # 6.12.121), then dropped it; 26.11 ships 7.3 headers and no such
+            # patch. The 6.18.59 and 6.12.87 rungs predate the backport, so
+            # carry it here. Drop it once every rung below 7.3 has the typedef
+            # in tools/include/linux/types.h; it fails to apply on one that
+            # does.
             ++ pkgs.lib.optional (
-              pkgs.kernelPatches ? tools_128bit_types && pkgs.lib.versionOlder source.modDirVersion "7.3"
-            ) tools_128bit_types;
+              pkgs.lib.versionAtLeast pkgs.linuxHeaders.version "7.3"
+              && pkgs.lib.versionOlder source.modDirVersion "7.3"
+            ) (toolsU128Types pkgs);
 
           # The Compute Blade's agent mmaps /dev/mem to reach the GPIO and PWM
           # peripheral registers that drive the fan and the edge LEDs; both
