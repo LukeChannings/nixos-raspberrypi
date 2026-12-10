@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  fetchpatch2,
   callPackage,
   ffmpeg,
   ffmpegVariant ? "small",
@@ -22,4 +23,16 @@ callPackage ./ffmpeg-rpi.nix {
   version = ffmpegVersion;
   source = rpiFfmpegSrc;
   inherit ffmpegVariant;
+
+  # nixos-26.05 applies this to 7.1.1-7.1.2 itself; 26.11 dropped it
+  excludePatches = [ "d8ffec5bf9a2803f55cc0822a97b7815f24bee83" ];
+
+  # fixes the hardcoded-tables build: av_malloc is undeclared in tablegen
+  extraPatches = [
+    (fetchpatch2 {
+      name = "vlc-multi-av_mallocz.patch";
+      url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/d8ffec5bf9a2803f55cc0822a97b7815f24bee83";
+      hash = "sha256-lmSI5arShb2/W84FMnSNs3lb6rd5vWdUSzfU8oza0Ic=";
+    })
+  ];
 }
