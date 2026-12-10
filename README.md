@@ -54,7 +54,7 @@ Today both aliases are the same kernel:
 
 ```console
 $ nix-instantiate --eval -A packages.aarch64-linux.linux_rpi5.version
-"7.2.12-unstable_20261025"
+"7.3.8-unstable_20261209"
 ```
 
 ## Using it

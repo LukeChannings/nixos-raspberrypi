@@ -58,7 +58,7 @@ let
   # Tracked versions, newest first — the same order as
   # `pkgs/linux-rpi/linux-sources.nix`, which is what the aliases below walk.
   versions = [
-    "v7_2_12"
+    "v7_3_8"
     "v6_18_59"
     "v6_12_87"
   ];
@@ -93,7 +93,7 @@ final: prev: {
 
   linuxAndFirmware = prev.lib.mergeAttrsList [
 
-    (mkBundle final "v7_2_12" {
+    (mkBundle final "v7_3_8" {
       fw = final.raspberrypifw_20261021;
       wFw = final.raspberrypiWirelessFirmware_20260321;
     })

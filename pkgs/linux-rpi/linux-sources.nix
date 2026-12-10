@@ -25,12 +25,12 @@
 # uppercase partners and yields a hash that fails on every Linux builder.
 [
   {
-    # rpi-7.2.y branch HEAD, 2026-10-25. The `latest` bundle, and what the
+    # rpi-7.3.y branch HEAD, 2026-12-09. The `latest` bundle, and what the
     # cm4/cm5 profiles run.
-    modDirVersion = "7.2.12";
-    tag = "unstable_20261025";
-    rev = "ce7147911b8d523c46726045ff2f7adf85bc9cb8"; # 7.2.12
-    srcHash = "sha256-zkn5FPBCRy/gqPfUOa7JgEHc16ylqymHNbOgqfJTSNA=";
+    modDirVersion = "7.3.8";
+    tag = "unstable_20261209";
+    rev = "e7399099dc6a047f0d15383ce0f893a3359e6805"; # 7.3.8
+    srcHash = "sha256-TzWjLZRRXRIHxRhg8RiVceilk5lieGZmIQ2DYwNQJjk=";
   }
   {
     # rpi-6.18.y, first rung below `latest` on the ZFS ladder.

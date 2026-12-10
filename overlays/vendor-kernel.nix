@@ -1,5 +1,5 @@
 # One kernel derivation per (board model, tracked version), named
-# `linux_rpi<model>_v<version>`, e.g. `linux_rpi5_v7_2_12`.
+# `linux_rpi<model>_v<version>`, e.g. `linux_rpi5_v7_3_8`.
 #
 # `pkgs/linux-rpi/linux-sources.nix` decides which versions exist. An entry
 # there may carry per-version build arguments as well as its source — e.g.
@@ -109,7 +109,7 @@ let
               # for it; nixpkgs' autoModules builds it because a 4K-page arm64
               # kernel satisfies its PAGE_SIZE_4KB dependency (bcm2712 runs 16K
               # pages, so the Pi 5 kernel never sees it). rpi-7.2.y at 7.2.12
-              # ships a half-applied i915 display refactor that fails to
+              # shipped a half-applied i915 display refactor that failed to
               # compile there, and no Pi has a use for the driver anyway.
               DRM_XE = no;
             };

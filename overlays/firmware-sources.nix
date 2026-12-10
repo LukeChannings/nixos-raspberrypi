@@ -13,9 +13,10 @@
   {
     # firmware master HEAD, 2026-10-21. Untagged upstream: the newest tag is
     # 1.20260915, which points at 6f0881cb (2026-09-14) and so predates this.
-    # `extra/git_hash` is 7bc8e3eb (rpi-6.18.y, 6.18.58): the vendor has still
-    # cut no firmware release paired with rpi-7.2.y, so the newest firmware
-    # remains the closest match for the v7_2_12 bundle.
+    # `extra/git_hash` is 7bc8e3eb (rpi-6.18.y, 6.18.58). Carried over from
+    # the v7_2_12 bundle to v7_3_8 unchanged, so the kernel bump is not also a
+    # firmware bump: the vendor has cut no firmware paired with rpi-7.2.y or
+    # rpi-7.3.y (master 56306e81, 2026-12-08, still names rpi-6.18.y).
     version = "0-unstable-20261021";
     rev = "88a0ae8876e800801ee5c27624138b3d02a21c63";
     srcHash = "sha256-VB9j2So7zbc90MXG8UoDNSdb/1j4zuc2E7GATT/Yf4U=";
